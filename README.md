@@ -45,6 +45,12 @@ PYTHONPATH=src python -m scientific_audit_harness.cli attestation-demo --out-dir
 PYTHONPATH=src python -m scientific_audit_harness.cli robustness-demo --out-dir out
 ```
 
+## Limitations
+
+- Reviewer independence is checked on ID strings in the CSV files only; there is no authentication or signing of reviewers.
+- Source integrity relies on digests recorded in `manifest.csv`, which the same person may edit. For real use, anchor the manifest in version control or a signed registry.
+- Duplicate `claim_id` rows are reported as blockers (`DUPLICATE_CLAIM_ID`) instead of being silently overwritten.
+
 ## License
 
 MIT License.
