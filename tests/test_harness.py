@@ -122,6 +122,17 @@ class AttestationGateTests(unittest.TestCase):
             self.assertEqual(res["status"], "NO_GO")
             self.assertTrue(any(b.startswith("REVIEWER_INDEPENDENCE_VIOLATION") for b in res["blockers"]))
 
+    def test_duplicate_claim_ids_are_flagged(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = Path(tmp)
+            _populate_valid_workspace(ws, n_supported=5)
+            lines = (ws / "reviews_a.csv").read_text(encoding="utf-8-sig").splitlines()
+            lines.append(lines[1])
+            (ws / "reviews_a.csv").write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
+            res = evaluate_workspace(ws)
+            self.assertEqual(res["status"], "NO_GO")
+            self.assertTrue(any(b.startswith("DUPLICATE_CLAIM_ID") for b in res["blockers"]))
+
     def test_cohens_kappa_known_case(self) -> None:
         a = ["A", "A", "B", "B", "A", "B"]
         b = ["A", "B", "B", "B", "A", "B"]
