@@ -138,6 +138,11 @@ def evaluate_workspace(
 
     manifest = tables["manifest.csv"]
     candidates = tables["candidates.csv"]
+    for fname in ("candidates.csv", "reviews_a.csv", "reviews_b.csv", "adjudicated.csv"):
+        ids = [r.get("claim_id", "") for r in tables[fname]]
+        for dup in sorted({i for i in ids if i and ids.count(i) > 1}):
+            blockers.append(f"DUPLICATE_CLAIM_ID:{fname}:{dup}")
+
     rev_a = {r["claim_id"]: r for r in tables["reviews_a.csv"] if r.get("claim_id")}
     rev_b = {r["claim_id"]: r for r in tables["reviews_b.csv"] if r.get("claim_id")}
     adj_rows = {r["claim_id"]: r for r in tables["adjudicated.csv"] if r.get("claim_id")}
