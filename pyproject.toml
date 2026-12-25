@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scientific-audit-harness"
+version = "0.1.0"
+description = "Offline dual-reviewer attestation gate and leakage-free bootstrap robustness toolkit for scientific ML and scientometrics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shuo Wang", email = "wamgshuo@mail.las.ac.cn" }]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+scientific-audit-harness = "scientific_audit_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
